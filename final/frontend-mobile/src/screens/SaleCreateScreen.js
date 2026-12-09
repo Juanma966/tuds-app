@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert, ScrollView, ActivityIndicator } from 'react-native';
 import { api } from '../api';
+import { colors } from '../theme';
 
 export default function SaleCreateScreen({ navigation }) {
   const [products, setProducts] = useState([]);
@@ -54,7 +55,7 @@ export default function SaleCreateScreen({ navigation }) {
     finally { setLoading(false); }
   };
 
-  if (fetching) return <View style={styles.center}><ActivityIndicator size="large" color="#667eea" /></View>;
+  if (fetching) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /></View>;
 
   return (
     <View style={styles.container}>
@@ -104,7 +105,7 @@ export default function SaleCreateScreen({ navigation }) {
         </View>
 
         <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={loading}>
-          {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.saveText}>Registrar Venta</Text>}
+          {loading ? <ActivityIndicator color={colors.white} /> : <Text style={styles.saveText}>Registrar Venta</Text>}
         </TouchableOpacity>
       </ScrollView>
     </View>
@@ -112,31 +113,31 @@ export default function SaleCreateScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8f9fa' },
+  container: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  header: { padding: 16, paddingTop: 50, backgroundColor: '#667eea' },
-  title: { color: '#fff', fontSize: 20, fontWeight: '700' },
-  label: { fontSize: 15, fontWeight: '700', color: '#333', marginBottom: 8, marginTop: 8 },
+  header: { padding: 16, paddingTop: 50, backgroundColor: colors.primary },
+  title: { color: colors.white, fontSize: 20, fontWeight: '700' },
+  label: { fontSize: 15, fontWeight: '700', color: colors.text, marginBottom: 8, marginTop: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 },
-  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20, borderWidth: 1, borderColor: '#ddd', backgroundColor: '#fff' },
-  chipActive: { backgroundColor: '#667eea', borderColor: '#667eea' },
-  chipText: { color: '#666', fontSize: 13 },
-  chipTextActive: { color: '#fff', fontWeight: '600' },
+  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white },
+  chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+  chipText: { color: colors.textMuted, fontSize: 13 },
+  chipTextActive: { color: colors.white, fontWeight: '600' },
   itemsHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 },
-  addItemBtn: { paddingVertical: 4, paddingHorizontal: 12, borderRadius: 6, backgroundColor: '#e8ecff' },
-  addItemText: { color: '#667eea', fontWeight: '600', fontSize: 13 },
-  itemCard: { backgroundColor: '#fff', borderRadius: 10, padding: 12, marginBottom: 8, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
+  addItemBtn: { paddingVertical: 4, paddingHorizontal: 12, borderRadius: 6, backgroundColor: colors.primaryLight },
+  addItemText: { color: colors.primary, fontWeight: '600', fontSize: 13 },
+  itemCard: { backgroundColor: colors.white, borderRadius: 10, padding: 12, marginBottom: 8, shadowColor: colors.black, shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
   productRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginBottom: 8 },
-  prodChip: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: 16, borderWidth: 1, borderColor: '#e0e0e0', backgroundColor: '#fafafa' },
+  prodChip: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: 16, borderWidth: 1, borderColor: colors.borderLight, backgroundColor: colors.inputBackground },
   qtyRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  qtyLabel: { fontSize: 13, color: '#666' },
-  qtyBtn: { fontSize: 18, fontWeight: '700', color: '#667eea', paddingHorizontal: 8 },
+  qtyLabel: { fontSize: 13, color: colors.textMuted },
+  qtyBtn: { fontSize: 18, fontWeight: '700', color: colors.primary, paddingHorizontal: 8 },
   qtyVal: { fontSize: 16, fontWeight: '700', minWidth: 24, textAlign: 'center' },
-  itemSubtotal: { fontSize: 14, fontWeight: '600', color: '#28a745', marginLeft: 'auto' },
-  removeBtn: { fontSize: 16, color: '#dc3545', marginLeft: 8 },
-  totalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 16, borderTopWidth: 1, borderTopColor: '#e0e0e0', marginTop: 8 },
-  totalLabel: { fontSize: 18, fontWeight: '700', color: '#333' },
-  totalAmount: { fontSize: 24, fontWeight: '800', color: '#667eea' },
-  saveBtn: { backgroundColor: '#667eea', paddingVertical: 14, borderRadius: 8, alignItems: 'center', marginTop: 4 },
-  saveText: { color: '#fff', fontWeight: '700', fontSize: 16 },
+  itemSubtotal: { fontSize: 14, fontWeight: '600', color: colors.success, marginLeft: 'auto' },
+  removeBtn: { fontSize: 16, color: colors.danger, marginLeft: 8 },
+  totalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 16, borderTopWidth: 1, borderTopColor: colors.borderLight, marginTop: 8 },
+  totalLabel: { fontSize: 18, fontWeight: '700', color: colors.text },
+  totalAmount: { fontSize: 24, fontWeight: '800', color: colors.primary },
+  saveBtn: { backgroundColor: colors.primary, paddingVertical: 14, borderRadius: 8, alignItems: 'center', marginTop: 4 },
+  saveText: { color: colors.white, fontWeight: '700', fontSize: 16 },
 });

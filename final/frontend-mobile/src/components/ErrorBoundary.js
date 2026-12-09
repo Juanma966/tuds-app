@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { colors } from '../theme';
 
 export class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -35,9 +36,9 @@ export class ErrorBoundary extends React.Component {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: '#f5f5f5' },
-  title: { fontSize: 20, fontWeight: '700', color: '#333', marginBottom: 8 },
-  message: { fontSize: 14, color: '#666', textAlign: 'center', marginBottom: 20 },
-  button: { backgroundColor: '#576f86', paddingHorizontal: 24, paddingVertical: 12, borderRadius: 8 },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: colors.backgroundAlt },
+  title: { fontSize: 20, fontWeight: '700', color: colors.text, marginBottom: 8 },
+  message: { fontSize: 14, color: colors.textMuted, textAlign: 'center', marginBottom: 20 },
+  button: { backgroundColor: colors.primarySoft, paddingHorizontal: 24, paddingVertical: 12, borderRadius: 8 },
+  buttonText: { color: colors.white, fontSize: 16, fontWeight: '600' },
 });

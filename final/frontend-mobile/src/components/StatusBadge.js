@@ -1,12 +1,13 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { colors } from '../theme';
 
-const colors = { completada: '#28a745', pendiente: '#ffc107', cancelada: '#dc3545' };
-const backgrounds = { completada: '#d4edda', pendiente: '#fff3cd', cancelada: '#f8d7da' };
+const statusColors = { completada: colors.success, pendiente: colors.warning, cancelada: colors.danger };
+const backgrounds = { completada: colors.successLight, pendiente: colors.warningLight, cancelada: colors.dangerLight };
 
 export default function StatusBadge({ status }) {
-  const color = colors[status] || '#6c757d';
-  const bg = backgrounds[status] || '#e2e3e5';
+  const color = statusColors[status] || colors.neutral;
+  const bg = backgrounds[status] || colors.neutralLight;
 
   return (
     <View style={[styles.badge, { backgroundColor: bg }]}>

@@ -20,6 +20,7 @@ import ProductFormScreen from './src/screens/ProductFormScreen';
 import SaleListScreen from './src/screens/SaleListScreen';
 import SaleCreateScreen from './src/screens/SaleCreateScreen';
 import SaleViewScreen from './src/screens/SaleViewScreen';
+import { colors } from './src/theme';
 
 const Stack = createNativeStackNavigator();
 
@@ -73,8 +74,8 @@ function CustomDrawer({ navigation, children, currentRoute }) {
           <Animated.View style={[customStyles.drawer, { transform: [{ translateX: slide }] }]}>
             <TouchableOpacity activeOpacity={1} onPress={() => {}}>
               <View style={customStyles.header}>
-                <Text style={customStyles.headerIcon}>🚲</Text>
-                <Text style={customStyles.headerTitle}>Bicicletería</Text>
+                <Text style={customStyles.headerIcon}>🏪</Text>
+                <Text style={customStyles.headerTitle}>Mercería</Text>
                 <Text style={customStyles.headerSub}>{user?.fullName || user?.username}</Text>
               </View>
               <ScrollView style={customStyles.menu}>
@@ -168,23 +169,23 @@ export default function App() {
 const customStyles = StyleSheet.create({
   overlay: {
     position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-    backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 100,
+    backgroundColor: colors.overlay, zIndex: 100,
   },
   drawer: {
     position: 'absolute', top: 0, left: 0, bottom: 0,
-    width: DRAWER_WIDTH, backgroundColor: '#1e1e2e',
+    width: DRAWER_WIDTH, backgroundColor: colors.drawerBackground,
   },
-  header: { padding: 20, paddingTop: 50, alignItems: 'center', borderBottomWidth: 1, borderBottomColor: '#576f86' },
+  header: { padding: 20, paddingTop: 50, alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.primarySoft },
   headerIcon: { fontSize: 40, marginBottom: 4 },
-  headerTitle: { color: 'rgba(255,255,255,0.87)', fontSize: 20, fontWeight: '700' },
-  headerSub: { color: 'rgba(255,255,255,0.6)', fontSize: 13, marginTop: 4 },
+  headerTitle: { color: colors.textOnDark, fontSize: 20, fontWeight: '700' },
+  headerSub: { color: colors.textOnDarkMuted, fontSize: 13, marginTop: 4 },
   menu: { maxHeight: Dimensions.get('window').height - 250 },
   menuItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16, borderRadius: 8, marginVertical: 2 },
   menuIcon: { fontSize: 18, marginRight: 12 },
-  menuText: { color: 'rgba(255,255,255,0.87)', fontSize: 15, fontWeight: '500' },
-  logout: { padding: 16, borderTopWidth: 1, borderTopColor: '#576f86', alignItems: 'center' },
-  logoutText: { color: 'rgba(255,255,255,0.87)', fontSize: 15, fontWeight: '600' },
-  topBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingTop: 40, paddingBottom: 8, backgroundColor: '#576f86' },
+  menuText: { color: colors.textOnDark, fontSize: 15, fontWeight: '500' },
+  logout: { padding: 16, borderTopWidth: 1, borderTopColor: colors.primarySoft, alignItems: 'center' },
+  logoutText: { color: colors.textOnDark, fontSize: 15, fontWeight: '600' },
+  topBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingTop: 40, paddingBottom: 8, backgroundColor: colors.primarySoft },
   hamburger: { padding: 8, width: 40 },
-  topBarTitle: { flex: 1, textAlign: 'center', color: '#fff', fontSize: 18, fontWeight: '600' },
+  topBarTitle: { flex: 1, textAlign: 'center', color: colors.white, fontSize: 18, fontWeight: '600' },
 });

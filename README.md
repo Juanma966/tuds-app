@@ -1,2 +1,2 @@
-# Projecto/Bicicleteria
-Projecto de tienda de repuestos de bicicletas
+# Projecto/Merceria
+Projecto de gestión de una mercería

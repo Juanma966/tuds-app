@@ -26,8 +26,8 @@ export default function LoginScreen({ onSwitch }) {
   return (
     <div className="login-container">
       <div className="login-box">
-        <div className="logo">🚲</div>
-        <h1>Bicicletería</h1>
+        <div className="logo">🏪</div>
+        <h1>Mercería</h1>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label>Usuario</label>
@@ -42,8 +42,8 @@ export default function LoginScreen({ onSwitch }) {
             {loading ? 'Entrando...' : 'Iniciar sesión'}
           </button>
         </form>
-        <p style={{ textAlign: 'center', marginTop: 16, fontSize: 13, color: '#999' }}>
-          ¿No tenés cuenta? <button onClick={onSwitch} style={{ background: 'none', border: 'none', color: '#667eea', cursor: 'pointer', fontWeight: 600 }}>Registrate</button>
+        <p style={{ textAlign: 'center', marginTop: 16, fontSize: 13, color: 'var(--color-text-light)' }}>
+          ¿No tenés cuenta? <button onClick={onSwitch} style={{ background: 'none', border: 'none', color: 'var(--color-primary)', cursor: 'pointer', fontWeight: 600 }}>Registrate</button>
         </p>
       </div>
     </div>

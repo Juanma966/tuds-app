@@ -3,6 +3,7 @@ import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert, ActivityIndi
 import { api } from '../api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import StatusBadge from '../components/StatusBadge';
+import { colors } from '../theme';
 
 export default function SaleListScreen({ navigation }) {
   const [items, setItems] = useState([]);
@@ -68,19 +69,19 @@ export default function SaleListScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8f9fa' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, paddingTop: 50, backgroundColor: '#667eea' },
-  title: { color: '#fff', fontSize: 20, fontWeight: '700' },
-  addBtn: { backgroundColor: 'rgba(255,255,255,0.2)', paddingVertical: 6, paddingHorizontal: 14, borderRadius: 8 },
-  addText: { color: '#fff', fontWeight: '600' },
+  container: { flex: 1, backgroundColor: colors.background },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, paddingTop: 50, backgroundColor: colors.primary },
+  title: { color: colors.white, fontSize: 20, fontWeight: '700' },
+  addBtn: { backgroundColor: colors.whiteTranslucent, paddingVertical: 6, paddingHorizontal: 14, borderRadius: 8 },
+  addText: { color: colors.white, fontWeight: '600' },
   empty: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  emptyText: { color: '#999', fontSize: 16 },
-  item: { backgroundColor: '#fff', padding: 14, borderRadius: 10, marginBottom: 8, flexDirection: 'row', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
+  emptyText: { color: colors.textLight, fontSize: 16 },
+  item: { backgroundColor: colors.white, padding: 14, borderRadius: 10, marginBottom: 8, flexDirection: 'row', alignItems: 'center', shadowColor: colors.black, shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
   itemLeft: { flex: 1 },
-  id: { fontSize: 13, fontWeight: '700', color: '#667eea' },
-  date: { fontSize: 12, color: '#999' },
-  customer: { fontSize: 14, color: '#333', fontWeight: '600', marginTop: 2 },
+  id: { fontSize: 13, fontWeight: '700', color: colors.primary },
+  date: { fontSize: 12, color: colors.textLight },
+  customer: { fontSize: 14, color: colors.text, fontWeight: '600', marginTop: 2 },
   itemRight: { alignItems: 'flex-end', marginRight: 8 },
-  total: { fontSize: 16, fontWeight: '700', color: '#333' },
+  total: { fontSize: 16, fontWeight: '700', color: colors.text },
   deleteBtn: { padding: 4 },
 });

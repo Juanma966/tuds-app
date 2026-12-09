@@ -4,6 +4,7 @@ import { api } from '../api';
 
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
+import { colors } from '../theme';
 
 const confirmAsync = (title, message) => {
   if (Platform.OS === 'web') {
@@ -93,14 +94,14 @@ export const UserListScreen = createListScreen(screenConfig.User);
 export const CustomerListScreen = createListScreen(screenConfig.Customer);
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8f9fa' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, paddingTop: 50, backgroundColor: '#667eea' },
-  title: { color: '#fff', fontSize: 20, fontWeight: '700' },
-  addBtn: { backgroundColor: 'rgba(255,255,255,0.2)', paddingVertical: 6, paddingHorizontal: 14, borderRadius: 8 },
-  addText: { color: '#fff', fontWeight: '600' },
-  item: { backgroundColor: '#fff', padding: 14, borderRadius: 10, marginBottom: 8, flexDirection: 'row', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
-  itemLabel: { fontSize: 15, fontWeight: '600', color: '#333', flex: 1 },
-  itemSub: { fontSize: 13, color: '#999', flex: 1 },
+  container: { flex: 1, backgroundColor: colors.background },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, paddingTop: 50, backgroundColor: colors.primary },
+  title: { color: colors.white, fontSize: 20, fontWeight: '700' },
+  addBtn: { backgroundColor: colors.whiteTranslucent, paddingVertical: 6, paddingHorizontal: 14, borderRadius: 8 },
+  addText: { color: colors.white, fontWeight: '600' },
+  item: { backgroundColor: colors.white, padding: 14, borderRadius: 10, marginBottom: 8, flexDirection: 'row', alignItems: 'center', shadowColor: colors.black, shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
+  itemLabel: { fontSize: 15, fontWeight: '600', color: colors.text, flex: 1 },
+  itemSub: { fontSize: 13, color: colors.textLight, flex: 1 },
   actions: { flexDirection: 'row', gap: 8 },
   editText: { fontSize: 18, marginHorizontal: 4 },
   deleteText: { fontSize: 18, marginHorizontal: 4 },

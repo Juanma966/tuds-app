@@ -29,7 +29,7 @@ const listConfigs = {
   categories: { endpoint: '/category', title: 'Categorías', idKey: '_id', formEndpoint: 'categoryForm', fields: [{ key: 'name', label: 'Nombre' }, { key: 'description', label: 'Descripción' }] },
   customers: { endpoint: '/customer', title: 'Clientes', idKey: '_id', formEndpoint: 'customerForm', fields: [{ key: 'name', label: 'Nombre' }, { key: 'phone', label: 'Teléfono' }, { key: 'email', label: 'Email' }] },
   products: { endpoint: '/product', title: 'Productos', idKey: '_id', formEndpoint: 'productForm', fields: [{ key: 'sku', label: 'SKU' }, { key: 'name', label: 'Nombre' }, { key: 'category', label: 'Categoría', render: (v) => v?.name || '-' }, { key: 'price', label: 'Precio', render: (v) => `$${v?.toLocaleString()}` }, { key: 'stock', label: 'Stock', render: (v) => { if (v <= 0) return <span className="badge badge-red">0</span>; if (v <= 10) return <span className="badge badge-yellow">{v}</span>; return <span className="badge badge-green">{v}</span>; } }] },
-  sales: { endpoint: '/sale', title: 'Ventas', idKey: '_id', formEndpoint: 'saleDetail', fields: [{ key: '_id', label: 'ID', render: (v) => <span style={{ color: '#667eea', fontWeight: 700 }}>#{v?.slice(-6)}</span> }, { key: 'date', label: 'Fecha', render: (v) => new Date(v).toLocaleDateString() }, { key: 'customer', label: 'Cliente', render: (v) => v?.name || '-' }, { key: 'total', label: 'Total', render: (v) => `$${v?.toLocaleString()}` }, { key: 'status', label: 'Estado', render: (v) => <StatusBadge status={v} /> }] },
+  sales: { endpoint: '/sale', title: 'Ventas', idKey: '_id', formEndpoint: 'saleDetail', fields: [{ key: '_id', label: 'ID', render: (v) => <span style={{ color: 'var(--color-primary)', fontWeight: 700 }}>#{v?.slice(-6)}</span> }, { key: 'date', label: 'Fecha', render: (v) => new Date(v).toLocaleDateString() }, { key: 'customer', label: 'Cliente', render: (v) => v?.name || '-' }, { key: 'total', label: 'Total', render: (v) => `$${v?.toLocaleString()}` }, { key: 'status', label: 'Estado', render: (v) => <StatusBadge status={v} /> }] },
 };
 
 const formConfigs = {
@@ -81,8 +81,8 @@ function AppContent() {
     <div className="layout">
       <div className="sidebar">
         <div className="sidebar-header">
-          <div className="logo">🚲</div>
-          <h2>Bicicletería</h2>
+          <div className="logo">🏪</div>
+          <h2>Mercería</h2>
           <p>{user?.fullName || user?.username}</p>
         </div>
         <nav>

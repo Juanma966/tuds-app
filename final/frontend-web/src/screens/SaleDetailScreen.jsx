@@ -21,7 +21,7 @@ export default function SaleDetailScreen({ id, onNavigate }) {
         <button className="btn btn-outline" onClick={() => onNavigate(null)}>← Volver</button>
       </div>
       <div style={{ padding: 16, maxWidth: 600 }}>
-        <div style={{ background: '#fff', borderRadius: 10, padding: 16, marginBottom: 16 }}>
+        <div style={{ background: 'var(--color-white)', borderRadius: 10, padding: 16, marginBottom: 16 }}>
           <p><strong>Fecha:</strong> {new Date(sale.date).toLocaleString()}</p>
           <p><strong>Cliente:</strong> {sale.customer?.name || '-'}</p>
           <p><strong>Vendedor:</strong> {sale.user?.fullName || '-'}</p>

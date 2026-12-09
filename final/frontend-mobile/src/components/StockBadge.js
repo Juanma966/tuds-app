@@ -1,9 +1,10 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { colors } from '../theme';
 
 export default function StockBadge({ stock }) {
-  const color = stock > 15 ? '#28a745' : stock >= 5 ? '#ffc107' : '#dc3545';
-  const bg = stock > 15 ? '#d4edda' : stock >= 5 ? '#fff3cd' : '#f8d7da';
+  const color = stock > 15 ? colors.success : stock >= 5 ? colors.warning : colors.danger;
+  const bg = stock > 15 ? colors.successLight : stock >= 5 ? colors.warningLight : colors.dangerLight;
 
   return (
     <View style={[styles.badge, { backgroundColor: bg }]}>

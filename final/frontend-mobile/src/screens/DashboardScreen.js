@@ -3,6 +3,7 @@ import { View, Text, FlatList, StyleSheet, RefreshControl, TouchableOpacity } fr
 import { useAuth } from '../AuthContext';
 import { api } from '../api';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { colors } from '../theme';
 
 export default function DashboardScreen({ navigation }) {
   const [stats, setStats] = useState(null);
@@ -23,12 +24,12 @@ export default function DashboardScreen({ navigation }) {
   useEffect(() => { load(); }, [load]);
 
   const statCards = stats ? [
-    { label: 'Ventas', count: stats.salesCount, color: '#667eea', icon: '🛒' },
-    { label: 'Productos', count: stats.productsCount, color: '#43e97b', icon: '📦' },
-    { label: 'Clientes', count: stats.customersCount, color: '#4facfe', icon: '👥' },
-    { label: 'Usuarios', count: stats.usersCount, color: '#fa709a', icon: '👤' },
-    { label: 'Categorías', count: stats.categoriesCount, color: '#ffa502', icon: '🏷️' },
-    { label: 'Tipos User', count: stats.userTypesCount, color: '#764ba2', icon: '🔖' },
+    { label: 'Ventas', count: stats.salesCount, color: colors.primary, icon: '🛒' },
+    { label: 'Productos', count: stats.productsCount, color: colors.primarySoft, icon: '📦' },
+    { label: 'Clientes', count: stats.customersCount, color: colors.lavender, icon: '👥' },
+    { label: 'Usuarios', count: stats.usersCount, color: colors.accent, icon: '👤' },
+    { label: 'Categorías', count: stats.categoriesCount, color: colors.accent, icon: '🏷️' },
+    { label: 'Tipos User', count: stats.userTypesCount, color: colors.primaryDark, icon: '🔖' },
   ] : [];
 
   if (loading) return <LoadingSpinner />;
@@ -77,19 +78,19 @@ export default function DashboardScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8f9fa' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, paddingTop: 50, backgroundColor: '#667eea' },
-  greeting: { color: '#fff', fontSize: 18, fontWeight: '700' },
-  logoutBtn: { backgroundColor: 'rgba(255,255,255,0.2)', paddingVertical: 6, paddingHorizontal: 14, borderRadius: 8 },
-  logoutText: { color: '#fff', fontWeight: '600' },
+  container: { flex: 1, backgroundColor: colors.background },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, paddingTop: 50, backgroundColor: colors.primary },
+  greeting: { color: colors.white, fontSize: 18, fontWeight: '700' },
+  logoutBtn: { backgroundColor: colors.whiteTranslucent, paddingVertical: 6, paddingHorizontal: 14, borderRadius: 8 },
+  logoutText: { color: colors.white, fontWeight: '600' },
   grid: { padding: 12 },
   card: { flex: 1, margin: 6, borderRadius: 12, padding: 16, minHeight: 100, justifyContent: 'center', alignItems: 'center' },
   cardIcon: { fontSize: 28, marginBottom: 4 },
-  cardCount: { fontSize: 28, fontWeight: '800', color: '#fff' },
-  cardLabel: { fontSize: 13, color: 'rgba(255,255,255,0.85)', marginTop: 2 },
-  sectionTitle: { fontSize: 18, fontWeight: '700', marginHorizontal: 6, marginTop: 16, marginBottom: 8, color: '#333' },
+  cardCount: { fontSize: 28, fontWeight: '800', color: colors.white },
+  cardLabel: { fontSize: 13, color: colors.textOnPrimaryMuted, marginTop: 2 },
+  sectionTitle: { fontSize: 18, fontWeight: '700', marginHorizontal: 6, marginTop: 16, marginBottom: 8, color: colors.text },
   salesSection: { marginBottom: 8 },
-  saleItem: { backgroundColor: '#fff', padding: 12, marginHorizontal: 6, marginVertical: 3, borderRadius: 8, flexDirection: 'row', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
-  saleId: { fontWeight: '700', color: '#667eea', marginRight: 8, fontSize: 13 },
-  saleInfo: { color: '#666', fontSize: 13, flex: 1 },
+  saleItem: { backgroundColor: colors.white, padding: 12, marginHorizontal: 6, marginVertical: 3, borderRadius: 8, flexDirection: 'row', alignItems: 'center', shadowColor: colors.black, shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
+  saleId: { fontWeight: '700', color: colors.primary, marginRight: 8, fontSize: 13 },
+  saleInfo: { color: colors.textMuted, fontSize: 13, flex: 1 },
 });

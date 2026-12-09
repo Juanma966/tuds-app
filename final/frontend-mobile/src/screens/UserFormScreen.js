@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ScrollView, ActivityIndicator } from 'react-native';
 import { api } from '../api';
+import { colors } from '../theme';
 
 const ROLE_OPTIONS = ['admin', 'vendedor', 'empleado'];
 
@@ -60,7 +61,7 @@ export default function UserFormScreen({ navigation, route }) {
     finally { setLoading(false); }
   };
 
-  if (fetching) return <View style={styles.center}><ActivityIndicator size="large" color="#667eea" /></View>;
+  if (fetching) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /></View>;
 
   return (
     <View style={styles.container}>
@@ -102,7 +103,7 @@ export default function UserFormScreen({ navigation, route }) {
         </View>
 
         <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={loading}>
-          {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.saveText}>{isEdit ? 'Actualizar' : 'Crear'}</Text>}
+          {loading ? <ActivityIndicator color={colors.white} /> : <Text style={styles.saveText}>{isEdit ? 'Actualizar' : 'Crear'}</Text>}
         </TouchableOpacity>
       </ScrollView>
     </View>
@@ -119,18 +120,18 @@ function Field({ label, value, onChange, secure }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8f9fa' },
+  container: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  header: { padding: 16, paddingTop: 50, backgroundColor: '#667eea' },
-  title: { color: '#fff', fontSize: 20, fontWeight: '700' },
+  header: { padding: 16, paddingTop: 50, backgroundColor: colors.primary },
+  title: { color: colors.white, fontSize: 20, fontWeight: '700' },
   field: { marginBottom: 12 },
-  label: { fontSize: 14, fontWeight: '600', color: '#333', marginBottom: 4 },
-  input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#ddd', borderRadius: 8, padding: 12, fontSize: 15 },
+  label: { fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 4 },
+  input: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border, borderRadius: 8, padding: 12, fontSize: 15 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
-  chip: { borderWidth: 1, borderColor: '#667eea', borderRadius: 20, paddingVertical: 6, paddingHorizontal: 14 },
-  chipActive: { backgroundColor: '#667eea' },
-  chipText: { color: '#667eea', fontSize: 13, fontWeight: '600' },
-  chipTextActive: { color: '#fff' },
-  saveBtn: { backgroundColor: '#667eea', paddingVertical: 14, borderRadius: 8, alignItems: 'center', marginTop: 8 },
-  saveText: { color: '#fff', fontWeight: '700', fontSize: 16 },
+  chip: { borderWidth: 1, borderColor: colors.primary, borderRadius: 20, paddingVertical: 6, paddingHorizontal: 14 },
+  chipActive: { backgroundColor: colors.primary },
+  chipText: { color: colors.primary, fontSize: 13, fontWeight: '600' },
+  chipTextActive: { color: colors.white },
+  saveBtn: { backgroundColor: colors.primary, paddingVertical: 14, borderRadius: 8, alignItems: 'center', marginTop: 8 },
+  saveText: { color: colors.white, fontWeight: '700', fontSize: 16 },
 });

@@ -1,0 +1,41 @@
+export const colors = {
+  // Brand palette
+  primaryDark: '#4C1D95',
+  primary: '#6D28D9',
+  accent: '#F472B6',
+  primarySoft: '#8B5CF6',
+  lavender: '#A78BFA',
+  primaryLight: '#EDE9FE',
+
+  // Neutrals
+  white: '#fff',
+  black: '#000',
+  text: '#333',
+  textMuted: '#666',
+  textLight: '#999',
+  border: '#ddd',
+  borderLight: '#e0e0e0',
+  background: '#f8f9fa',
+  backgroundAlt: '#f5f5f5',
+  inputBackground: '#fafafa',
+  drawerBackground: '#1e1e2e',
+  darkBackground: '#242424',
+  darkSurface: '#2a2a2a',
+  darkInput: '#333',
+  darkBorder: '#555',
+  overlay: 'rgba(0,0,0,0.5)',
+  whiteTranslucent: 'rgba(255,255,255,0.2)',
+  textOnDark: 'rgba(255,255,255,0.87)',
+  textOnDarkMuted: 'rgba(255,255,255,0.6)',
+  textOnPrimaryMuted: 'rgba(255,255,255,0.85)',
+
+  // Status
+  success: '#28a745',
+  successLight: '#d4edda',
+  warning: '#ffc107',
+  warningLight: '#fff3cd',
+  danger: '#dc3545',
+  dangerLight: '#f8d7da',
+  neutral: '#6c757d',
+  neutralLight: '#e2e3e5',
+};

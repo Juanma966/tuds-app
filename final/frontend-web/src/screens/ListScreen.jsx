@@ -61,7 +61,7 @@ export default function ListScreen({ endpoint, title, fields, idKey = '_id', for
           {pagination.pages > 1 && (
             <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 16 }}>
               <button className="btn btn-sm btn-primary" disabled={page <= 1} onClick={() => setPage(p => p - 1)}>← Anterior</button>
-              <span style={{ padding: '4px 12px', fontSize: 13, color: '#666' }}>Página {page} de {pagination.pages}</span>
+              <span style={{ padding: '4px 12px', fontSize: 13, color: 'var(--color-text-muted)' }}>Página {page} de {pagination.pages}</span>
               <button className="btn btn-sm btn-primary" disabled={page >= pagination.pages} onClick={() => setPage(p => p + 1)}>Siguiente →</button>
             </div>
           )}

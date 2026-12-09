@@ -15,12 +15,12 @@ export default function DashboardScreen({ onNavigate }) {
   if (loading) return <LoadingSpinner />;
 
   const cards = stats ? [
-    { label: 'Ventas', count: stats.salesCount, color: '#667eea', icon: '🛒', screen: 'sales' },
-    { label: 'Productos', count: stats.productsCount, color: '#43e97b', icon: '📦', screen: 'products' },
-    { label: 'Clientes', count: stats.customersCount, color: '#4facfe', icon: '👥', screen: 'customers' },
-    { label: 'Usuarios', count: stats.usersCount, color: '#fa709a', icon: '👤', screen: 'users' },
-    { label: 'Categorías', count: stats.categoriesCount, color: '#ffa502', icon: '🏷️', screen: 'categories' },
-    { label: 'Tipos User', count: stats.userTypesCount, color: '#764ba2', icon: '🔖', screen: 'userTypes' },
+    { label: 'Ventas', count: stats.salesCount, color: 'var(--color-primary)', icon: '🛒', screen: 'sales' },
+    { label: 'Productos', count: stats.productsCount, color: 'var(--color-primary-soft)', icon: '📦', screen: 'products' },
+    { label: 'Clientes', count: stats.customersCount, color: 'var(--color-lavender)', icon: '👥', screen: 'customers' },
+    { label: 'Usuarios', count: stats.usersCount, color: 'var(--color-accent)', icon: '👤', screen: 'users' },
+    { label: 'Categorías', count: stats.categoriesCount, color: 'var(--color-accent)', icon: '🏷️', screen: 'categories' },
+    { label: 'Tipos User', count: stats.userTypesCount, color: 'var(--color-primary-dark)', icon: '🔖', screen: 'userTypes' },
   ] : [];
 
   return (

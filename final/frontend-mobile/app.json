@@ -1,21 +1,21 @@
 {
   "expo": {
-    "name": "Bicicletería",
-    "slug": "bicicleteria",
+    "name": "Mercería",
+    "slug": "merceria",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.bicicleteria.app"
+      "bundleIdentifier": "com.merceria.app"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#667eea"
+        "backgroundColor": "#6D28D9"
       },
-      "package": "com.bicicleteria.app"
+      "package": "com.merceria.app"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -28,7 +28,7 @@
         {
           "image": "./assets/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#667eea"
+          "backgroundColor": "#6D28D9"
         }
       ]
     ]

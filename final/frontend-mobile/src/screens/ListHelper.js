@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, Platform } from 'react-native';
 import { api } from '../api';
 import EmptyState from '../components/EmptyState';
+import { colors } from '../theme';
 
 const confirmAsync = (title, message) => {
   if (Platform.OS === 'web') {
@@ -41,7 +42,7 @@ export function useListScreen({ title, endpoint, fields, navigation }) {
           <Text style={styles.addText}>+ Nuevo</Text>
         </TouchableOpacity>
       </View>
-      {loading ? <ActivityIndicator size="large" color="#667eea" style={{ marginTop: 40 }} />
+      {loading ? <ActivityIndicator size="large" color={colors.primary} style={{ marginTop: 40 }} />
       : items.length === 0 ? <EmptyState message={`No hay ${title.toLowerCase()} registrados.`} actionLabel="Crear primero" onAction={() => navigation.navigate(`${title.replace(/ /g,'')}Form`)} />
       : <FlatList data={items} keyExtractor={i => i._id || i.uuid} renderItem={renderItem} contentContainerStyle={{ padding: 12 }} />}
     </View>
@@ -53,9 +54,9 @@ export function useListScreen({ title, endpoint, fields, navigation }) {
 export default function useListScreenExport() {}
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8f9fa' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, paddingTop: 50, backgroundColor: '#667eea' },
-  title: { color: '#fff', fontSize: 20, fontWeight: '700' },
-  addBtn: { backgroundColor: 'rgba(255,255,255,0.2)', paddingVertical: 6, paddingHorizontal: 14, borderRadius: 8 },
-  addText: { color: '#fff', fontWeight: '600' },
+  container: { flex: 1, backgroundColor: colors.background },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, paddingTop: 50, backgroundColor: colors.primary },
+  title: { color: colors.white, fontSize: 20, fontWeight: '700' },
+  addBtn: { backgroundColor: colors.whiteTranslucent, paddingVertical: 6, paddingHorizontal: 14, borderRadius: 8 },
+  addText: { color: colors.white, fontWeight: '600' },
 });
