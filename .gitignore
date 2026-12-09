@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+config.local.js
+
+# Build output
+dist/
+build/
+
+# Tooling caches
+.atl/
+.expo/
+
+# Logs
+*.log
+npm-debug.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
